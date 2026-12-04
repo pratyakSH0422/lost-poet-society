@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Lost Poet Society</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cinzel Decorative, Cinzel, and EB Garamond for authentic Medieval & Renaissance typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cinzel:wght@400;600;700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,600&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --gold-primary: #d4af37;
+            --gold-light: #f3e5ab;
+            --gold-dark: #996515;
+            --parchment-dark: #16110c;
+            --parchment-card: #211a13;
+        }
+
+        body {
+            font-family: 'EB Garamond', Georgia, serif;
+            background-color: #110d0a;
+            color: #eaddcf;
+            overflow-x: hidden;
+        }
+
+        .font-cinzel {
+            font-family: 'Cinzel', serif;
+        }
+
+        .font-cinzel-dec {
+            font-family: 'Cinzel Decorative', serif;
+        }
+
+        /* Medieval dark tapestry & aged parchment background texture using CSS gradients */
+        .medieval-bg {
+            background-color: #120e0a;
+            background-image: 
+                radial-gradient(circle at 50% 30%, rgba(212, 175, 55, 0.08) 0%, transparent 65%),
+                radial-gradient(circle at 15% 80%, rgba(120, 53, 15, 0.12) 0%, transparent 50%),
+                radial-gradient(circle at 85% 20%, rgba(120, 53, 15, 0.1) 0%, transparent 50%),
+                repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.012) 0px, rgba(255, 255, 255, 0.012) 2px, transparent 2px, transparent 6px),
+                repeating-linear-gradient(-45deg, rgba(0, 0, 0, 0.25) 0px, rgba(0, 0, 0, 0.25) 2px, transparent 2px, transparent 6px);
+            background-attachment: fixed;
+        }
+
+        /* Aged Manuscript Card Surface */
+        .manuscript-card {
+            background: linear-gradient(145deg, #221a13 0%, #18120d 100%);
+            border: 1px solid rgba(212, 175, 55, 0.35);
+            box-shadow: 
+                0 15px 35px rgba(0, 0, 0, 0.8),
+                inset 0 0 25px rgba(0, 0, 0, 0.65),
+                inset 0 0 2px rgba(212, 175, 55, 0.4);
+            transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+
+        .manuscript-card:hover {
+            border-color: rgba(212, 175, 55, 0.8);
+            transform: translateY(-4px);
+            box-shadow: 
+                0 20px 40px rgba(0, 0, 0, 0.9),
+                0 0 20px rgba(212, 175, 55, 0.15),
+                inset 0 0 25px rgba(0, 0, 0, 0.65);
+        }
+
+        /* Ornate Renaissance Gilded Frame */
+        .renaissance-frame {
+            position: relative;
+            padding: 14px;
+            background: linear-gradient(135deg, #7c5816 0%, #d4af37 25%, #fff1b8 50%, #d4af37 75%, #5c3f0c 100%);
+            box-shadow: 
+                0 25px 60px rgba(0, 0, 0, 0.95),
+                0 0 40px rgba(212, 175, 55, 0.25),
+                inset 0 0 12px rgba(0, 0, 0, 0.85);
+            border-radius: 0.75rem;
+        }
+
+        .renaissance-frame-inner {
+            border: 3px solid #2b1d0c;
+            box-shadow: inset 0 0 30px rgba(0, 0, 0, 0.9);
+            border-radius: 0.5rem;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Illuminated Manuscript Drop Cap */
+        .illuminated-cap::first-letter {
+            font-family: 'Cinzel Decorative', serif;
+            float: left;
+            font-size: 3.4rem;
+            line-height: 0.85;
+            padding-top: 4px;
+            padding-right: 12px;
+            padding-bottom: 4px;
+            color: #d4af37;
+            text-shadow: 0 2px 10px rgba(212, 175, 55, 0.4);
+            font-weight: 700;
+        }
+
+        /* Gold Shimmer Text */
+        .gold-gradient-text {
+            background: linear-gradient(to right, #cfa338, #f7e9a0, #d4af37, #e5c158);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #120e0a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #4a371c;
+            border: 1px solid #d4af37;
+            border-radius: 5px;
+        }
+
+        /* Smooth View Transitions */
+        .view-transition {
+            transition: opacity 0.7s ease-in-out, transform 0.7s ease-in-out;
+        }
+
+        .hidden-view {
+            opacity: 0;
+            pointer-events: none;
+            transform: scale(0.98);
+            display: none;
+        }
+
+        .active-view {
+            opacity: 1;
+            pointer-events: auto;
+            transform: scale(1);
+        }
+    </style>
+</head>
+<body class="medieval-bg min-h-screen flex flex-col justify-between selection:bg-amber-900 selection:text-amber-100">
+
+    <!-- ============================================================================ -->
+    <!-- 1. FRONT LANDING PAGE (RENAISSANCE PAINTING & MEDIEVAL PHILOSOPHICAL QUOTE) -->
+    <!-- ============================================================================ -->
+    <section id="splash-page" class="active-view view-transition min-h-screen w-full flex flex-col items-center justify-center px-4 py-10 relative">
+        
+        <!-- Decorative Corner Filigree Borders -->
+        <div class="fixed inset-3 sm:inset-6 border border-amber-500/20 pointer-events-none rounded-xl flex flex-col justify-between p-2 z-0">
+            <div class="flex justify-between">
+                <span class="text-amber-500/40 text-2xl leading-none">❧</span>
+                <span class="text-amber-500/40 text-2xl leading-none transform scale-x-[-1]">❧</span>
+            </div>
+            <div class="flex justify-between">
+                <span class="text-amber-500/40 text-2xl leading-none transform scale-y-[-1]">❧</span>
+                <span class="text-amber-500/40 text-2xl leading-none transform scale-[-1]">❧</span>
+            </div>
+        </div>
+
+        <div class="max-w-4xl w-full z-10 text-center space-y-8 my-auto">
+            
+            <!-- Crest & Society Header -->
+            <div class="space-y-3">
+                <div class="inline-flex items-center gap-3 px-4 py-1 rounded-full border border-amber-500/40 bg-amber-950/40 text-amber-300/90 text-xs sm:text-sm tracking-[0.25em] uppercase font-cinzel">
+                    <span>✦</span> Anno Domini • Literary Sanctum <span>✦</span>
+                </div>
+                <h1 class="font-cinzel-dec text-4xl sm:text-6xl md:text-7xl font-bold tracking-wider gold-gradient-text drop-shadow-[0_4px_12px_rgba(0,0,0,0.9)]">
+                    The Lost Poet Society
+                </h1>
+                <p class="font-cinzel text-xs sm:text-sm tracking-[0.3em] text-amber-200/70 uppercase">
+                    Custodians of Verse, Parchment &amp; Eternal Thought
+                </p>
+            </div>
+
+            <!-- Renaissance Painting Showcase -->
+            <div class="max-w-3xl mx-auto">
+                <div class="renaissance-frame">
+                    <div class="renaissance-frame-inner bg-stone-950">
+                        <!-- Raphael's "The School of Athens" (1509–1511) & Parnassus fallback -->
+                        <img 
+                            src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/49/%22The_School_of_Athens%22_by_Raffaello_Sanzio_da_Urbino.jpg/1280px-%22The_School_of_Athens%22_by_Raffaello_Sanzio_da_Urbino.jpg" 
+                            alt="The School of Athens - Renaissance Fresco by Raphael"
+                            onerror="this.onerror=null; this.src='https://placehold.co/1200x680/231709/d4af37?text=The+School+of+Athens+(Renaissance+Fresco)';"
+                            class="w-full h-64 sm:h-80 md:h-96 object-cover object-center filter contrast-110 sepia-[.15] hover:scale-105 transition-transform duration-1000"
+                        >
+                        <!-- Subtle Vignette Overlay -->
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/15 to-black/30 pointer-events-none"></div>
+                        <div class="absolute bottom-3 left-0 right-0 text-center px-4 pointer-events-none">
+                            <span class="text-xs sm:text-sm italic text-amber-200/80 tracking-wide bg-black/60 px-3 py-1 rounded-full border border-amber-500/30">
+                                “Scuola di Atene” (The School of Athens) — Raffaello Sanzio da Urbino, c. 1511
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Philosophical Medieval Quote Box -->
+            <div class="max-w-2xl mx-auto manuscript-card p-6 sm:p-8 rounded-xl relative">
+                <div class="text-amber-400/70 text-xl mb-2">❖</div>
+                <blockquote class="text-lg sm:text-2xl italic text-amber-100/95 leading-relaxed font-normal">
+                    “For in every adversity of fortune, the most unhappy sort of misfortune is to have been happy; yet through the ink of the poet, what is lost to time is crowned in eternity.”
+                </blockquote>
+                <div class="mt-4 flex items-center justify-center gap-3 text-amber-400/90 font-cinzel text-xs sm:text-sm tracking-widest uppercase">
+                    <span class="h-[1px] w-8 bg-amber-500/50"></span>
+                    <span>Anicius Manlius Severinus Boethius • <i>De Consolatione Philosophiae</i> (524 AD)</span>
+                    <span class="h-[1px] w-8 bg-amber-500/50"></span>
+                </div>
+            </div>
+
+            <!-- Ornate Enter Website Button -->
+            <div class="pt-2 pb-6">
+                <button 
+                    onclick="enterSanctum()"
+                    class="group relative inline-flex items-center gap-4 px-10 py-4 rounded-xl font-cinzel font-bold text-base sm:text-lg tracking-[0.2em] uppercase text-stone-950 bg-gradient-to-r from-amber-600 via-yellow-400 to-amber-600 hover:from-amber-500 hover:via-yellow-300 hover:to-amber-500 shadow-[0_0_30px_rgba(212,175,55,0.4)] hover:shadow-[0_0_45px_rgba(212,175,55,0.75)] border-2 border-amber-200 transition-all duration-300 transform hover:-translate-y-1 active:translate-y-0"
+                >
+                    <span>⚜</span>
+                    <span>Enter Website</span>
+                    <span class="group-hover:translate-x-1 transition-transform">➔</span>
+                </button>
+                <p class="text-xs text-amber-300/60 mt-3 italic">
+                    Click to unseal the archives of The Lost Poet Society
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- ============================================================================ -->
+    <!-- 2. MAIN POEMS SANCTUM (REVEALED ON CLICKING "ENTER WEBSITE")                 -->
+    <!-- ============================================================================ -->
+    <main id="poems-page" class="hidden-view view-transition min-h-screen w-full flex flex-col">
+        
+        <!-- Sticky Medieval Navigation Bar -->
+        <header class="sticky top-0 z-30 backdrop-blur-md bg-stone-950/90 border-b border-amber-500/30 shadow-xl">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-wrap items-center justify-between gap-4">
+                
+                <!-- Brand Title -->
+                <div class="flex items-center gap-3 cursor-pointer" onclick="returnToSplash()">
+                    <div class="w-10 h-10 rounded-lg border border-amber-400/60 bg-amber-950/60 flex items-center justify-center text-amber-400 text-xl shadow-inner">
+                        🪶
+                    </div>
+                    <div>
+                        <h2 class="font-cinzel-dec text-xl sm:text-2xl font-bold gold-gradient-text tracking-wider">
+                            The Lost Poet Society
+                        </h2>
+                        <p class="text-xs text-amber-200/60 font-cinzel tracking-widest uppercase">
+                            The Grand Poetry Codex
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Search, Filter & Editor Tools -->
+                <div class="flex flex-wrap items-center gap-3 w-full md:w-auto justify-end">
+                    <!-- Search Input -->
+                    <div class="relative flex-grow sm:flex-grow-0 sm:w-64">
+                        <input 
+                            id="search-input"
+                            type="text" 
+                            oninput="renderPoems()"
+                            placeholder="Search poem or author..."
+                            class="w-full px-4 py-2 rounded-lg bg-stone-900/90 border border-amber-500/40 text-amber-100 placeholder-amber-200/40 focus:outline-none focus:border-amber-400 text-sm"
+                        >
+                    </div>
+
+                    <!-- Return to Front Painting Page -->
+                    <button 
+                        onclick="returnToSplash()"
+                        class="px-4 py-2 rounded-lg font-cinzel text-xs sm:text-sm tracking-wider uppercase bg-stone-900 hover:bg-stone-800 text-amber-200/80 border border-amber-500/30 transition"
+                    >
+                        ⚜ Return to Entrance
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Compact Secondary Banner & Filter Tabs (Directly visible at the top) -->
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-5 pb-2 text-center">
+            <div class="flex flex-col sm:flex-row items-center justify-between gap-2 border-b border-amber-500/20 pb-3">
+                <div class="text-left">
+                    <p class="font-cinzel text-xs uppercase tracking-[0.25em] text-amber-400/80">
+                        ✦ Inscribed Scrolls &amp; Collected Verses ✦
+                    </p>
+                    <h3 class="font-cinzel text-xl sm:text-2xl text-amber-100">
+                        Voices Across the Centuries
+                    </h3>
+                </div>
+                <!-- Poet / Theme Filter Pills -->
+                <div id="category-filters" class="flex flex-wrap items-center justify-center sm:justify-end gap-2">
+                    <!-- Populated dynamically by JavaScript -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Poems Grid Container -->
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex-grow w-full">
+            <div id="poems-grid" class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Poems are dynamically rendered here from the POEMS array -->
+            </div>
+
+            <!-- Empty Search State -->
+            <div id="empty-state" class="hidden text-center py-16 manuscript-card rounded-xl max-w-xl mx-auto p-8">
+                <div class="text-4xl mb-3">🕯️</div>
+                <h4 class="font-cinzel text-xl text-amber-300">No Matching Scrolls Found</h4>
+                <p class="text-amber-200/70 mt-2 italic">
+                    No poem or poet matches your search inquiry. Try clearing your search filter or selecting another category.
+                </p>
+            </div>
+        </section>
+
+        <!-- Medieval Footer -->
+        <footer class="border-t border-amber-500/30 bg-stone-950/95 py-10 text-center text-amber-200/70 text-sm">
+            <div class="max-w-4xl mx-auto px-4 space-y-4">
+                <div class="space-y-1">
+                    <div class="font-cinzel-dec text-amber-400 text-xl sm:text-2xl tracking-wider">The Lost Poet Society</div>
+                    <p class="italic text-amber-100/80 text-base">“Verba volant, scripta manent” — Spoken words fly away, written words remain.</p>
+                </div>
+
+                <!-- Divider -->
+                <div class="flex items-center justify-center gap-3 py-1">
+                    <span class="h-[1px] w-16 bg-amber-500/30"></span>
+                    <span class="text-amber-400/70">⚜</span>
+                    <span class="h-[1px] w-16 bg-amber-500/30"></span>
+                </div>
+
+                <!-- Creator Attribution & Social Links -->
+                <div class="space-y-3">
+                    <div class="font-cinzel text-base sm:text-lg font-bold tracking-[0.2em] gold-gradient-text uppercase">
+                        BY PRATYAKSH KUMAR SINGH
+                    </div>
+
+                    <div class="flex flex-wrap items-center justify-center gap-3 sm:gap-4 pt-1">
+                        <!-- Instagram Link -->
+                        <a 
+                            href="https://www.instagram.com/pratyaksh0422/" 
+                            target="_blank" 
+                            rel="noopener noreferrer"
+                            class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-stone-900/90 hover:bg-amber-950/60 border border-amber-500/40 hover:border-amber-400 text-amber-200 text-xs sm:text-sm font-cinzel tracking-wider transition shadow-md"
+                        >
+                            <span>📸</span>
+                            <span>Insta ID: @pratyaksh0422</span>
+                        </a>
+
+                        <!-- LinkedIn Link -->
+                        <a 
+                            href="https://www.linkedin.com/in/pratyaksh-kumar-singh-a48914338/" 
+                            target="_blank" 
+                            rel="noopener noreferrer"
+                            class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-stone-900/90 hover:bg-amber-950/60 border border-amber-500/40 hover:border-amber-400 text-amber-200 text-xs sm:text-sm font-cinzel tracking-wider transition shadow-md"
+                        >
+                            <span>💼</span>
+                            <span>LinkedIn: Pratyaksh Kumar Singh</span>
+                        </a>
+
+                        <!-- Email Link -->
+                        <a 
+                            href="mailto:pratyaksh0422@gmail.com"
+                            class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-stone-900/90 hover:bg-amber-950/60 border border-amber-500/40 hover:border-amber-400 text-amber-200 text-xs sm:text-sm font-cinzel tracking-wider transition shadow-md"
+                        >
+                            <span>✉️</span>
+                            <span>pratyaksh0422@gmail.com</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </main>
+
+
+    <!-- ============================================================================ -->
+    <!-- 3. EASY-TO-EDIT POEMS ARCHIVE & JAVASCRIPT LOGIC                             -->
+    <!-- ============================================================================ -->
+    <script>
+        /* ==========================================================================
+           ★ HOW TO ADD NEW POEMS (GITHUB + FIREBASE WORKFLOW) ★
+           --------------------------------------------------------------------------
+           Whenever you want to publish a new poem:
+           1. Open this `index.html` file in VS Code or directly in GitHub's editor.
+           2. Copy the TEMPLATE BLOCK below and paste it right inside `POEMS_ARCHIVE = [`
+           3. Commit & push your changes to GitHub (Firebase will auto-deploy it!).
+
+           --- COPY-PASTE TEMPLATE BLOCK ---
+           {
+               title: "Your Poem Title Here",
+               author: "Pratyaksh Kumar Singh",
+               date: "Royal Chronicle",
+               theme: "Love", // Options: "Love", "Mystery", "Chivalry", "Philosophy", "Nature & Cosmos", "Devotion & Soul"
+               poem: `First line of stanza one,
+Second line of stanza one,
+
+First line of stanza two,
+Second line of stanza two.`
+           },
+           --------------------------------------------------------------------------
+           ========================================================================== */
+
+        const POEMS_ARCHIVE = [
+            {
+                title: "Whispers of the Crimson Courtyard",
+                author: "Pratyaksh Kumar Singh",
+                date: "Royal Chronicle",
+                theme: "Love",
+                poem: `Beneath the carved jharokha where the evening lanterns sway,
+I waited for thy footsteps as the twilight turned to grey;
+A thousand verses trembled on the parchment in my hand,
+Yet silence spoke the loudest in that ancient, storied land.
+
+Thy gaze was like a lamp lit in a chamber locked by time,
+Where every heartbeat echoed like a temple bell's soft chime;
+Though empires crumble into dust and rivers change their course,
+My soul remains tethered to thine by love's eternal force.`
+            },
+            {
+                title: "The Enigma of the Obsidian Sundial",
+                author: "Aarav Sharma",
+                date: "Codex Arcanum",
+                theme: "Mystery",
+                poem: `At midnight when no shadow ought to fall upon the stone,
+The sundial in the ruined keep begins to move alone;
+It points not to the waking east nor to the setting west,
+But toward a hidden staircase where the nameless keepers rest.
+
+Who carved the thirteen symbols on its rim of tarnished gold?
+What secret did the watchman take before the tower grew cold?
+We hold our torches to the dark and hear the iron sigh—
+Some riddles were not meant to yield beneath a mortal eye.`
+            },
+            {
+                title: "Moonlight Over the Yamuna Ghats",
+                author: "Ananya Deshmukh",
+                date: "Nocturne Scroll",
+                theme: "Love",
+                poem: `Two clay diyas set adrift upon the silvered stream,
+Carrying vows we dared not speak except within a dream;
+The water caught their golden sparks and wove them into one,
+Long after all the evening hymns and vesper bells were done.
+
+If fate should part our wandering paths across a hundred seas,
+Remember how the jasmine bloomed beneath the banyan trees;
+For love that asks no earthly crown nor monument of stone
+Will find its way through centuries to claim what is its own.`
+            },
+            {
+                title: "The Phantom Cartographer",
+                author: "Kabir Verma",
+                date: "Uncharted Folio",
+                theme: "Mystery",
+                poem: `He drew the maps of cities that no traveler could find,
+With ink distilled from midnight rain and secrets of the mind;
+A library of spiral towers, a bridge of mist and bone,
+An island where the statues speak in dialects unknown.
+
+When morning came, his study door was bolted from within,
+Nothing remained upon his desk save compass, quill, and tin—
+Yet on his freshest parchment stood a single figure drawn,
+Walking the painted harbor streets into a painted dawn.`
+            },
+            {
+                title: "Oath of the Chittor Sentinel",
+                author: "Vikramaditya Rao",
+                date: "High Chivalry",
+                theme: "Chivalry",
+                poem: `My shield is scarred with tempest winds, my blade has known the flame,
+Yet never has dishonor cast a shadow on my name;
+Upon the ramparts of the fort I stand before the dawn,
+A guardian of the sacred vow when lesser men have gone.
+
+Not for the hunger of a throne nor for a gilded prize,
+Do knights and warriors keep their watch beneath the burning skies;
+We stand so that the gentle harp and scholar's quiet page
+May flourish unafraid within the shelter of our courage.`
+            },
+            {
+                title: "The Cathedral of Forgotten Hours",
+                author: "Rohan Chatterjee",
+                date: "Inscribed MDCCCXCII",
+                theme: "Philosophy",
+                poem: `Beneath the vaulted ribs of ancient stone,
+Where candle-smoke ascends like whispered prayer,
+We gather seeds that elder bards have sown
+And bind their echoes in the amber air.
+
+No crown of gold outlives the humble page,
+No fortress stands against the tide of years;
+Yet ink endures beyond the monarch's age,
+Transmuting mortal sorrow into spheres.
+
+So tread softly where the quiet scholars sleep,
+Their quills laid down beside the fading brand—
+For every verse the faithful margins keep
+Still beats with warmth from an immortal hand.`
+            },
+            {
+                title: "Letters Sealed in Amber Wax",
+                author: "Meera Rajput",
+                date: "Autumn Manuscript",
+                theme: "Love",
+                poem: `I pressed the signet into wax still warm as summer rain,
+And folded all my unspoken longing in a single skein;
+How strange that fragile paper holds a fire so deep and bright
+It warms the hands that read it in the coldest winter night.
+
+Thou art the cadence in my verse, the pause between each line,
+The sacred illumination in this book of life of mine;
+Read gently what the quill has traced when candlelight grows low,
+For every letter is a seed of love I watched thee sow.`
+            },
+            {
+                title: "The Chamber of the Seventh Key",
+                author: "Arundhati Sen",
+                date: "Whispered Legend",
+                theme: "Mystery",
+                poem: `Six doors of oak and beaten brass stood open to the hall,
+The seventh bore no keyhole, handle, hinge, or seam at all;
+Yet every night at three o'clock a melody came through,
+Played on an ancient veena string that no living finger knew.
+
+The sages brought their logic and the blacksmiths brought their steel,
+Still none could break the silent ward or turn its hidden wheel;
+Until a child spoke a word forgotten since the flood—
+And found inside a garden blooming white in winter's mud.`
+            },
+            {
+                title: "The Alchemist’s Vigil",
+                author: "Siddharth Kulkarni",
+                date: "Anno Domini MCCCXLV",
+                theme: "Philosophy",
+                poem: `I sought not gold within the brazen flask,
+Nor earthly riches in the furnace glow;
+A subtler transmutation was my task:
+To turn the lead of grief to wisdom's snow.
+
+Through seven watches of the winter night
+I read the stars upon the astrolabe,
+And learned that shadow is the womb of light,
+And silence is the scholar's truest nave.
+
+When dawn broke crimson o'er the cloister wall,
+I found the stone—within my quiet soul.`
+            },
+            {
+                title: "Ballad of the Wandering Troubadour",
+                author: "Guillaume de Lorris",
+                date: "High Middle Ages",
+                theme: "Chivalry",
+                poem: `From castle court to misty river-ford,
+I bore no lance, I wore no coat of mail;
+My only buckler was a rhyming word,
+My only banner was a winter's tale.
+
+Yet kings grew still to hear the harp-strings sigh
+Of rose-walled gardens and of steadfast grace—
+For swords may conquer beneath mortal sky,
+But song alone remembers every face.`
+            },
+            {
+                title: "Constellations Over the Desert Stepwell",
+                author: "Devika Nair",
+                date: "Celestial Scroll",
+                theme: "Nature & Cosmos",
+                poem: `Down seventy steps of cool carved sandstone deep into the earth,
+The black mirror of the water holds the heavens at their birth;
+Orion leans across the ledge, the Pleiades descend,
+Where sky and subterranean well in quiet marriage blend.
+
+Look down to see the universe, look up to see the sea—
+We are but brief reflections in a vast geometry;
+Yet while we breathe the desert air and trace the starry dome,
+The cosmos finds inside our eyes its mirror and its home.`
+            },
+            {
+                title: "Hymn of the Lamp-Bearer",
+                author: "Ishaan Mukhopadhyay",
+                date: "Sanctum Verse",
+                theme: "Devotion & Soul",
+                poem: `Ask not how long the night shall last, nor how the storm may roar,
+Guard only the small golden flame entrusted to thy door;
+Though one clay lamp cannot dispel the darkness of the world,
+It shows the pilgrim where the path of mercy is unfurled.
+
+When morning crowns the eastern hills with diadems of grace,
+Each humble spark shall recognize the sun's eternal face.`
+            },
+            {
+                title: "Lines Written Upon a Fading Fresco",
+                author: "Eleanor Vance",
+                date: "Renaissance Codex IV",
+                theme: "Philosophy",
+                poem: `Behold the plaster where the master drew
+Philosophers in cloaks of ultramarine;
+Though centuries have dimmed their earthly hue,
+Their silent disputation stays serene.
+
+One points unto the heavens' starry wheel,
+One spreads his palm above the rooted earth—
+Between the ideal and the clay we feel
+The twin horizons of the spirit's birth.`
+            },
+            {
+                title: "The Velvet Mask of Venice",
+                author: "Aditya Rajawat",
+                date: "Masquerade Archive",
+                theme: "Mystery",
+                poem: `Behind the gilded beak and lace, who walks the marble bridge?
+A prince, a poet, or a ghost along the canal's ridge?
+The gondola glides without a sound across the glassy tide,
+Where truths are spoken only when the speaker's face can hide.
+
+He left a black rose on the step and vanished in the fog—
+Another chapter unconfirmed within the city's log.`
+            }
+        ];
+
+        // Track active theme filter
+        let currentTheme = "All";
+
+        // Directly switch from Front Splash Page to Poems Archive Page (no scrolling needed)
+        function enterSanctum() {
+            const splash = document.getElementById('splash-page');
+            const poemsPage = document.getElementById('poems-page');
+
+            // Hide entrance screen completely so poems appear immediately at the top
+            splash.classList.remove('active-view');
+            splash.classList.add('hidden-view');
+            splash.style.display = 'none';
+
+            poemsPage.style.display = 'flex';
+            window.scrollTo({ top: 0, behavior: 'auto' });
+
+            requestAnimationFrame(() => {
+                poemsPage.classList.remove('hidden-view');
+                poemsPage.classList.add('active-view');
+            });
+        }
+
+        // Return to the Front Renaissance Splash Page
+        function returnToSplash() {
+            const splash = document.getElementById('splash-page');
+            const poemsPage = document.getElementById('poems-page');
+
+            poemsPage.classList.remove('active-view');
+            poemsPage.classList.add('hidden-view');
+            poemsPage.style.display = 'none';
+
+            splash.style.display = 'flex';
+            window.scrollTo({ top: 0, behavior: 'auto' });
+
+            requestAnimationFrame(() => {
+                splash.classList.remove('hidden-view');
+                splash.classList.add('active-view');
+            });
+        }
+
+        // Escape HTML helper for safe rendering
+        function escapeHTML(str) {
+            return String(str)
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+        }
+
+        // Render theme filter buttons including Chivalry, Love, Mystery, Philosophy, etc.
+        function renderCategoryFilters() {
+            const container = document.getElementById('category-filters');
+            const presetCategories = ["All", "Love", "Mystery", "Chivalry", "Philosophy", "Nature & Cosmos", "Devotion & Soul"];
+            const dynamicCategories = POEMS_ARCHIVE.map(p => p.theme || "Verse");
+            const themes = [...new Set([...presetCategories, ...dynamicCategories])];
+
+            container.innerHTML = themes.map(theme => {
+                const isActive = theme === currentTheme;
+                return `
+                    <button 
+                        onclick="setThemeFilter('${escapeHTML(theme)}')"
+                        class="px-3.5 py-1.5 rounded-full font-cinzel text-xs uppercase tracking-widest transition border ${
+                            isActive 
+                                ? 'bg-amber-500 text-stone-950 border-amber-300 font-bold shadow-[0_0_15px_rgba(212,175,55,0.4)]' 
+                                : 'bg-stone-900/70 text-amber-200/80 border-amber-500/30 hover:border-amber-400'
+                        }"
+                    >
+                        ${escapeHTML(theme)}
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function setThemeFilter(theme) {
+            currentTheme = theme;
+            renderCategoryFilters();
+            renderPoems();
+        }
+
+        // Render all poems from POEMS_ARCHIVE
+        function renderPoems() {
+            const grid = document.getElementById('poems-grid');
+            const emptyState = document.getElementById('empty-state');
+            const query = (document.getElementById('search-input')?.value || '').toLowerCase().trim();
+
+            const filtered = POEMS_ARCHIVE.filter(item => {
+                const matchesTheme = currentTheme === "All" || (item.theme || "Verse") === currentTheme;
+                const matchesQuery = !query || 
+                    item.title.toLowerCase().includes(query) ||
+                    item.author.toLowerCase().includes(query) ||
+                    item.poem.toLowerCase().includes(query);
+                return matchesTheme && matchesQuery;
+            });
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+
+            grid.innerHTML = filtered.map((item, idx) => {
+                // Split stanzas by double newline so each stanza is spaced elegantly
+                const stanzas = item.poem
+                    .trim()
+                    .split(/\n\s*\n/)
+                    .map((stanza, sIdx) => {
+                        const lines = escapeHTML(stanza).replace(/\n/g, '<br>');
+                        return `<p class="${sIdx === 0 ? 'illuminated-cap' : ''} mb-4 leading-relaxed text-amber-100/95 text-lg sm:text-xl">${lines}</p>`;
+                    })
+                    .join('');
+
+                return `
+                    <article class="manuscript-card rounded-xl p-6 sm:p-8 flex flex-col justify-between relative overflow-hidden">
+                        <!-- Top Corner Ornament -->
+                        <div class="flex items-center justify-between text-xs font-cinzel tracking-widest uppercase text-amber-400/80 border-b border-amber-500/20 pb-3 mb-5">
+                            <span>✦ ${escapeHTML(item.theme || 'Codex Verse')}</span>
+                            <span>${escapeHTML(item.date || 'Archived Scroll')}</span>
+                        </div>
+
+                        <!-- Poem Title -->
+                        <div class="mb-5">
+                            <h4 class="font-cinzel text-2xl sm:text-3xl font-bold text-amber-200 tracking-wide">
+                                ${escapeHTML(item.title)}
+                            </h4>
+                        </div>
+
+                        <!-- Poem Body / Stanzas -->
+                        <div class="my-2 flex-grow">
+                            ${stanzas}
+                        </div>
+
+                        <!-- Poet Attribution Footer (Who Wrote It) -->
+                        <div class="mt-6 pt-4 border-t border-amber-500/30 flex items-center justify-between">
+                            <div>
+                                <span class="text-xs font-cinzel uppercase tracking-widest text-amber-400/70 block">
+                                    Written By
+                                </span>
+                                <span class="font-cinzel text-base sm:text-lg text-amber-300 font-semibold tracking-wider">
+                                    ✒️ ${escapeHTML(item.author)}
+                                </span>
+                            </div>
+                            <span class="text-amber-500/40 text-2xl select-none">❦</span>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+        }
+
+        // Initialize on page load
+        window.addEventListener('DOMContentLoaded', () => {
+            renderCategoryFilters();
+            renderPoems();
+        });
+    </script>
+</body>
+</html>
